@@ -7,6 +7,8 @@
   // To use local files, drop MP3s into assets/audio/ and set
   // src: 'assets/audio/your-file.mp3' on the track.
   const sample = (n) => `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${n}.mp3`;
+    const macleod = (name) =>
+    'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + encodeURIComponent(name) + '.mp3';
 
   const TRACKS = [
     { id: 't1',  title: 'Glass Horizon',  artist: 'Mira Velasco',     album: 'Low Tide Signals', src: sample(1),  shape: 'sun',   palette: ['#ff6b4a', '#35163f', '#ffd29a'] },
@@ -18,13 +20,23 @@
     { id: 't7',  title: 'Harbor Lights',  artist: 'Mira Velasco',     album: 'Low Tide Signals', src: sample(7),  shape: 'sun',   palette: ['#38bdf8', '#082f49', '#fef08a'], recommended: true },
     { id: 't8',  title: 'Velvet Static',  artist: 'The Ardent Hours', album: 'Quiet Machines',   src: sample(8),  shape: 'bars',  palette: ['#ef4444', '#1c0a0a', '#fecaca'] },
     { id: 't9',  title: 'Northbound',     artist: 'Odd Harbor',       album: 'Night Market',     src: sample(9),  shape: 'waves', palette: ['#34d399', '#052e2b', '#d1fae5'], recommended: true },
-    { id: 't10', title: 'Small Hours',    artist: 'Juno Kessler',     album: 'Cold Open',        src: sample(10), shape: 'grid',  palette: ['#c084fc', '#1e1b4b', '#e9d5ff'] }
+    { id: 't10', title: 'Small Hours',    artist: 'Juno Kessler',     album: 'Cold Open',        src: sample(10), shape: 'grid',  palette: ['#c084fc', '#1e1b4b', '#e9d5ff'] },
+    { id: 'm1', title: 'Sneaky Snitch',         artist: 'Kevin MacLeod', album: 'Royalty Free Collection', src: macleod('Sneaky Snitch'),         shape: 'bars',  palette: ['#f59e0b', '#2b1205', '#fde68a'], recommended: true },
+    { id: 'm2', title: 'Fluffing a Duck',       artist: 'Kevin MacLeod', album: 'Royalty Free Collection', src: macleod('Fluffing a Duck'),       shape: 'waves', palette: ['#facc15', '#1c1917', '#fef9c3'], recommended: true },
+    { id: 'm3', title: 'Monkeys Spinning Monkeys', artist: 'Kevin MacLeod', album: 'Royalty Free Collection', src: macleod('Monkeys Spinning Monkeys'), shape: 'rings', palette: ['#fb923c', '#27120a', '#ffedd5'] },
+    { id: 'm4', title: 'Carefree',              artist: 'Kevin MacLeod', album: 'Royalty Free Collection', src: macleod('Carefree'),              shape: 'sun',   palette: ['#38bdf8', '#0c1a2e', '#fef08a'], recommended: true },
+    { id: 'm5', title: 'Wallpaper',             artist: 'Kevin MacLeod', album: 'Royalty Free Collection', src: macleod('Wallpaper'),             shape: 'grid',  palette: ['#a78bfa', '#1b1233', '#ede9fe'] },
+    { id: 'm6', title: 'Local Forecast - Elevator', artist: 'Kevin MacLeod', album: 'Royalty Free Collection', src: macleod('Local Forecast - Elevator'), shape: 'waves', palette: ['#2dd4bf', '#06241f', '#ccfbf1'], recommended: true },
+    { id: 'm7', title: 'Chee Zee Jungle',       artist: 'Kevin MacLeod', album: 'Royalty Free Collection', src: macleod('Chee Zee Jungle'),       shape: 'bars',  palette: ['#84cc16', '#14230a', '#ecfccb'] },
+    { id: 'm8', title: 'Cipher',                artist: 'Kevin MacLeod', album: 'Royalty Free Collection', src: macleod('Cipher'),                shape: 'rings', palette: ['#f472b6', '#2a0f2e', '#fbcfe8'] }
   ].map((t) => ({ ...t, duration: NaN, unavailable: false }));
 
   const PLAYLISTS = [
     { id: 'night',   name: 'Night Market',  description: 'Warm, unhurried tracks for late evenings.',             trackIds: ['t2', 't9', 't6', 't8', 't5'] },
     { id: 'focus',   name: 'Deep Focus',    description: 'Steady, low-distraction music for long work sessions.', trackIds: ['t4', 't10', 't3', 't1'] },
-    { id: 'morning', name: 'Slow Mornings', description: 'Soft starts and open air.',                              trackIds: ['t5', 't7', 't1', 't10'] }
+    { id: 'morning', name: 'Slow Mornings', description: 'Soft starts and open air.',                              trackIds: ['t5', 't7', 't1', 't10'] },
+    { id: 'upbeat',  name: 'Upbeat Instrumentals', description: 'Playful, bouncy tracks to lift the mood.', trackIds: ['m1', 'm2', 'm3', 'm4', 'm7'] },
+    { id: 'chill',   name: 'Easy Listening',       description: 'Light, relaxed music for the background.', trackIds: ['m6', 'm5', 'm4', 'm8'] }
   ];
 
   const FEATURED_PLAYLIST_ID = 'night';
